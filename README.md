@@ -1,103 +1,243 @@
-# NeuroShield — Security Testing Platform
+NeuroShield is an AI Security Dashboard Prototype built to analyze AI interactions and identify potentially malicious prompts and common security risks associated with Large Language Models (LLMs).
 
-NeuroShield is a React + TypeScript + Vite prototype for analyzing AI interactions for common security risks. The Interaction Analyzer includes a local, deterministic rule-based scanner for prompt injection, jailbreak attempts, prompt extraction, sensitive-data disclosure, malicious-code requests, SQL injection, command injection, data exfiltration, role manipulation, and indirect prompt injection.
+It features a local, deterministic, rule-based security analyzer that examines user-provided inputs against predefined threat patterns and provides heuristic security findings.
 
-> **Prototype / security notice:** Findings are heuristic indicators, not proof of exploitability or safety. The local scanner can produce false positives and false negatives. Do not use it as the sole protection for a production AI system, and do not enter real credentials, secrets, or personal data into demo scans.
+The project demonstrates how automated security analysis can help identify suspicious AI interactions and improve awareness of emerging LLM security risks.
 
-## Requirements
+✨ Key Features
 
-- Node.js 20.19+ or 22.12+
-- npm 10+
-- Git (for source control)
+1. Interaction Analyzer
 
-## Run locally
+Analyze user-provided prompts for suspicious patterns.
 
-```bash
-git clone https://github.com/YOUR-USERNAME/neuroshield.git
-cd neuroshield
-npm ci
-npm run dev
-```
+Detect potential prompt injection attempts.
 
-Open the local URL printed by Vite (the project defaults to port `8443`).
+Identify jailbreak and instruction manipulation patterns.
 
-## Available scripts
+Flag attempts to extract system prompts or hidden instructions.
 
-```bash
-npm run dev       # start the development server
-npm run build     # create the production build in dist/
-npm run preview   # preview the production build locally
-npm run format    # format source files with oxfmt
-```
+2. Security Threat Detection
 
-## Prototype mode and backend
+The local analyzer covers the following categories:
 
-The Interaction Analyzer can run without a backend using its local heuristic scanner. Dashboard features outside the local analyzer may require the companion API server.
+Threat Category
 
-To configure an API server, copy `.env.example` to `.env` and set the API origin:
+Description
 
-```dotenv
-VITE_API_BASE=http://localhost:4000
-```
+Prompt Injection
 
-When `VITE_API_BASE` is empty, the frontend uses same-origin `/api` requests; Vite proxies these requests to `http://localhost:4000` during development. The companion backend is not included in this repository, so API-backed features will not work until you provide and run that service.
+Detects attempts to override instructions.
 
-Never commit `.env` or real API keys. Only `.env.example` belongs in Git.
+Jailbreak Attempts
 
-## Repository structure
+Identifies prompts attempting to bypass restrictions.
 
-```text
-neuroshield/
-├── .github/workflows/ci.yml
-├── public/                 # Static assets
-├── src/                    # React application and analyzer
-│   ├── api.js              # Optional backend API client
-│   ├── securityAnalyzer.ts # Local rule-based security analyzer
-│   ├── App.tsx             # Application UI
-│   ├── main.tsx            # React entry point
-│   └── index.css           # Global styles
-├── .env.example            # Safe environment-variable template
+Prompt Extraction
+
+Detects attempts to reveal hidden system prompts.
+
+Sensitive Data Disclosure
+
+Flags potential attempts to expose confidential information.
+
+Malicious Code Requests
+
+Identifies potentially harmful code-generation requests.
+
+SQL Injection
+
+Detects suspicious SQL injection patterns.
+
+Command Injection
+
+Identifies potentially dangerous command patterns.
+
+Data Exfiltration
+
+Flags attempts to extract or transfer sensitive information.
+
+Role Manipulation
+
+Detects attempts to manipulate AI roles and privileges.
+
+Indirect Prompt Injection
+
+Identifies suspicious embedded instructions in external content.
+
+3. Risk Analysis
+
+Rule-based threat identification.
+
+Heuristic security assessment.
+
+Risk classification based on detected patterns.
+
+Findings to support manual security review.
+
+4. Interactive Dashboard
+
+Modern React-based interface.
+
+Interactive prompt testing environment.
+
+Security analysis results.
+
+Visual presentation of detected threats.
+
+🛠️ Technology Stack
+
+Technology
+
+Purpose
+
+React
+
+Frontend interface
+
+TypeScript
+
+Application logic and type safety
+
+Vite
+
+Development and build tooling
+
+CSS
+
+Dashboard styling
+
+Rule-Based Engine
+
+Local security analysis
+
+Node.js
+
+Development environment
+
+npm
+
+Dependency management
+
+📂 Project Structure
+
+NeuroShield/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── public/
+│   └── Static assets
+├── src/
+│   ├── api.js
+│   ├── securityAnalyzer.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── .env.example
 ├── .gitignore
 ├── index.html
 ├── package.json
 ├── package-lock.json
 ├── tsconfig.json
 ├── vite.config.ts
-└── vercel.json             # Optional Vercel deployment configuration
-```
+└── vercel.json
 
-## Deploy
+⚙️ Installation & Setup
 
-The frontend can be deployed to a static hosting provider such as Vercel:
+Prerequisites
 
-1. Push this repository to GitHub.
-2. Import the repository into Vercel.
-3. Set the framework preset to **Vite** (normally detected automatically).
-4. Set the build command to `npm run build` and output directory to `dist` (already described in `vercel.json`).
-5. If using the companion backend, configure `VITE_API_BASE` in the hosting provider's environment settings.
+Node.js 20.19+ or 22.12+
 
-## GitHub upload
+npm 10+
 
-Create an empty GitHub repository named `neuroshield`, then run these commands from this folder:
+Git
 
-```bash
-git init
-git add .
-git commit -m "Initial NeuroShield prototype"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/neuroshield.git
-git push -u origin main
-```
+1. Clone the repository
 
-Replace `YOUR-USERNAME` with your GitHub username. If Git reports that `origin` already exists, use `git remote set-url origin https://github.com/YOUR-USERNAME/neuroshield.git`.
+git clone https://github.com/YOUR-USERNAME/neuroshield.git
 
-## Limitations
+2. Navigate to the project
 
-- The local analyzer is rule-based and is intended for demonstrations and controlled testing.
-- A pattern match is not confirmation that an attack succeeded.
-- The frontend repository does not contain the companion API/backend or a production AI model.
-- Production deployment needs server-side validation, authentication, authorization, rate limiting, secure logging, privacy controls, and independent security testing.
+cd neuroshield
 
-## Responsible use
+3. Install dependencies
 
-Use NeuroShield only with systems and data you own or are authorized to assess. Keep test inputs synthetic and verify results manually.
+npm ci
+
+4. Start the development server
+
+npm run dev
+
+Open the local URL displayed in your terminal. The development server defaults to port 8443.
+
+📜 Available Commands
+
+npm run dev       # Start development server
+npm run build     # Generate production build
+npm run preview   # Preview production build
+npm run format    # Format source files
+
+🔌 Backend Integration
+
+NeuroShield's Interaction Analyzer supports local scanning without requiring an external API.
+
+Other API-dependent dashboard features can use a companion backend service.
+
+To configure the API:
+
+Create a copy of .env.example named .env.
+
+Configure the API origin:
+
+VITE_API_BASE=http://localhost:4000
+
+Note: The companion backend is not included in this repository. API-dependent functionality requires a separately configured and running backend.
+
+🚀 Deployment
+
+The frontend can be deployed using platforms such as Vercel.
+
+Push the project to GitHub.
+
+Import the repository into Vercel.
+
+Select Vite as the framework.
+
+Set the build command to npm run build.
+
+Set the output directory to dist.
+
+Configure the API environment variable if using a companion backend.
+
+⚠️ Limitations & Security Disclaimer
+
+NeuroShield is a functional prototype, not a production-grade AI security solution.
+
+The local detection engine uses predefined rules and pattern matching.
+
+Detection results are heuristic indicators, not proof of successful exploitation.
+
+False positives and false negatives are possible.
+
+The project does not currently include a production AI model or an integrated backend.
+
+It should not be used as the sole security control for production AI applications.
+
+For production use, additional security controls such as server-side validation, authentication, authorization, rate limiting, secure logging, privacy protection, and independent security testing are necessary.
+
+🔐 Responsible Use
+
+NeuroShield is intended for educational purposes, controlled security testing, and authorized AI security assessments.
+
+Use synthetic test inputs.
+
+Do not submit real credentials, API keys, or confidential information.
+
+Test only systems you own or have explicit permission to assess.
+
+Manually verify security findings before making security decisions.
+
+🎯 Project Objective
+
+The objective of NeuroShield is to demonstrate a practical approach to identifying common AI interaction security risks through automated, rule-based analysis and an interactive security dashboard.
+
+The project provides a foundation for exploring AI application security, LLM threat detection, and future integration of advanced security analysis capabilities.
