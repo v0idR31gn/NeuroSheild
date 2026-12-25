@@ -1,4 +1,4 @@
-# NeuroShield — AI Security Dashboard Prototype
+# NeuroShield — Security Testing Platform
 
 NeuroShield is a React + TypeScript + Vite prototype for analyzing AI interactions for common security risks. The Interaction Analyzer includes a local, deterministic rule-based scanner for prompt injection, jailbreak attempts, prompt extraction, sensitive-data disclosure, malicious-code requests, SQL injection, command injection, data exfiltration, role manipulation, and indirect prompt injection.
 
