@@ -1,0 +1,27 @@
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+.vercel/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment files (keep .env.example tracked)
+.env.local
+.env.*.local
